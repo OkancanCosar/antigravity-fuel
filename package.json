@@ -1,0 +1,117 @@
+{
+  "name": "antigravity-fuel",
+  "displayName": "Antigravity Fuel",
+  "description": "Displays remaining Gemini & AI model quota percentages and reset countdowns in the Antigravity IDE status bar.",
+  "version": "1.0.1",
+  "license": "MIT",
+  "publisher": "local-dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/okancancosar/antigravity-fuel.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "antigravityFuel.showDetails",
+        "title": "Antigravity Fuel: Detayları Göster"
+      },
+      {
+        "command": "antigravityFuel.refresh",
+        "title": "Antigravity Fuel: Yenile"
+      }
+    ],
+    "configuration": {
+      "title": "Antigravity Fuel",
+      "properties": {
+        "antigravityFuel.language": {
+          "type": "string",
+          "enum": [
+            "tr",
+            "en"
+          ],
+          "enumDescriptions": [
+            "Türkçe (6g 19s, 54dk)",
+            "English (6d 19h, 54m)"
+          ],
+          "default": "tr",
+          "description": "Arayüz ve süre birimi dili (TR / EN)."
+        },
+        "antigravityFuel.statusBarDisplay": {
+          "type": "string",
+          "enum": [
+            "weeklyWithLow5h",
+            "weekly",
+            "fiveHour",
+            "both"
+          ],
+          "enumDescriptions": [
+            "Varsayılan: Haftalık kota; 5 saatlik kota eşiğin altına düşerse eklenir.",
+            "Sadece haftalık kota.",
+            "Sadece 5 saatlik kota.",
+            "Her zaman haftalık ve 5 saatlik kota birlikte."
+          ],
+          "default": "weeklyWithLow5h",
+          "description": "Status bar'da gösterilecek kota verisi."
+        },
+        "antigravityFuel.lowFiveHourThreshold": {
+          "type": "number",
+          "default": 20,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "weeklyWithLow5h modunda 5 saatlik kotanın status bar'a eklenmesi için alt yüzde eşiği."
+        },
+        "antigravityFuel.tooltipDisplay": {
+          "type": "string",
+          "enum": [
+            "both",
+            "weekly",
+            "fiveHour"
+          ],
+          "enumDescriptions": [
+            "Varsayılan: Hem haftalık hem 5 saatlik kota.",
+            "Sadece haftalık kota.",
+            "Sadece 5 saatlik kota."
+          ],
+          "default": "both",
+          "description": "Hover detay panelinde (tooltip) gösterilecek kota verisi."
+        },
+        "antigravityFuel.detailsDisplay": {
+          "type": "string",
+          "enum": [
+            "both",
+            "weekly",
+            "fiveHour"
+          ],
+          "enumDescriptions": [
+            "Varsayılan: Hem haftalık hem 5 saatlik kota.",
+            "Sadece haftalık kota.",
+            "Sadece 5 saatlik kota."
+          ],
+          "default": "both",
+          "description": "Genel detaylar panelinde (QuickPick) gösterilecek kota verisi."
+        },
+        "antigravityFuel.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 10,
+          "description": "Kota bilgisini yenileme sıklığı (saniye)."
+        },
+        "antigravityFuel.showResetCountdown": {
+          "type": "boolean",
+          "default": true,
+          "description": "Status bar'da sıfırlanma geri sayımını göster."
+        }
+      }
+    }
+  }
+}
