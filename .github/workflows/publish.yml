@@ -10,26 +10,44 @@ permissions:
 
 jobs:
   publish:
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      - name: Bump patch version
+      - name: Determine next version from Open VSX
         id: version
         run: |
-          npm version patch --no-git-tag-version
-          NEW_VERSION=$(node -p "require('./package.json').version")
-          echo "version=$NEW_VERSION" >> "$GITHUB_OUTPUT"
+          NEXT_VERSION=$(node -e '
+            const pkg = require("./package.json");
+            const local = pkg.version.split(".").map(Number);
+            const cmp = (a, b) => a.reduce((acc, v, i) => acc || v - b[i], 0);
+            (async () => {
+              const res = await fetch(`https://open-vsx.org/api/${pkg.publisher}/${pkg.name}`);
+              if (res.status === 404) {
+                console.log(pkg.version);
+                return;
+              }
+              if (!res.ok) {
+                throw new Error(`Open VSX API error: ${res.status}`);
+              }
+              const data = await res.json();
+              const store = data.version.split(".").map(Number);
+              if (cmp(local, store) <= 0) {
+                console.log(`${store[0]}.${store[1]}.${store[2] + 1}`);
+              } else {
+                console.log(pkg.version);
+              }
+            })().catch((err) => { console.error(err); process.exit(1); });
+          ')
+          npm version "$NEXT_VERSION" --no-git-tag-version --allow-same-version
+          echo "version=$NEXT_VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Package VSIX
         run: npx --yes @vscode/vsce package
@@ -43,15 +61,6 @@ jobs:
             exit 1
           fi
           npx --yes ovsx publish "antigravity-fuel-${{ steps.version.outputs.version }}.vsix" -p "$OVSX_PAT"
-
-      - name: Commit version bump and tag
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add package.json
-          git commit -m "chore: release v${{ steps.version.outputs.version }} [skip ci]"
-          git tag "v${{ steps.version.outputs.version }}"
-          git push origin master --follow-tags
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
