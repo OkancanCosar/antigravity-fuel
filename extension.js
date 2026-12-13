@@ -358,9 +358,15 @@ const I18N = {
   },
 };
 
+function resolveLanguage(setting) {
+  if (setting === "tr" || setting === "en") return setting;
+  const uiLang = (vscode.env && vscode.env.language ? vscode.env.language : "").toLowerCase();
+  return uiLang.startsWith("tr") ? "tr" : "en";
+}
+
 function getQuotaSettings() {
   const config = vscode.workspace.getConfiguration("antigravityFuel");
-  const language = config.get("language", "tr") === "en" ? "en" : "tr";
+  const language = resolveLanguage(config.get("language", "auto"));
   const thresholdRaw = Number(config.get("lowFiveHourThreshold", 20));
   const lowFiveHourThreshold = Number.isFinite(thresholdRaw)
     ? Math.max(0, Math.min(100, thresholdRaw))
