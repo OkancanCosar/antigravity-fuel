@@ -13,14 +13,15 @@ Displays remaining Gemini and other AI model group (Claude, GPT, etc.) quota per
 
 ## Installation
 
-### From Open VSX / Antigravity Extensions
+### From Antigravity Extensions (Open VSX)
 1. Open the Extensions panel in Antigravity IDE (`Cmd + Shift + X` / `Ctrl + Shift + X`).
-2. Search for **Antigravity Fuel** and click **Install**.
+2. Search for **Antigravity Fuel** and click **Install** (or install from [Open VSX](https://open-vsx.org/extension/okancancosar/antigravity-fuel)).
 
-### From `.vsix`
-1. Open the Extensions panel in Antigravity IDE (`Cmd + Shift + X` / `Ctrl + Shift + X`).
-2. Click the `...` menu in the top-right corner and choose **Install from VSIX...**.
-3. Select the `antigravity-fuel-1.0.1.vsix` file.
+### Manual Installation (`.vsix`)
+1. Download the `.vsix` file from [GitHub Releases](https://github.com/okancancosar/antigravity-fuel/releases) (or package from source with `npx @vscode/vsce package`).
+2. Open the Extensions panel in Antigravity IDE (`Cmd + Shift + X` / `Ctrl + Shift + X`).
+3. Click the `...` menu in the top-right corner and choose **Install from VSIX...**.
+4. Select the downloaded `.vsix` file.
 
 ## Settings
 
@@ -54,11 +55,17 @@ Antigravity IDE'nin sağ alt status bar alanında Gemini ve diğer model gruplar
 - **Hover Tooltip & Detay Paneli:** Status bar üzerine gelindiğinde veya tıklandığında tüm model gruplarının **haftalık** ve **5 saatlik** kotalarını, ilerleme çubuklarını, kalan süreleri ve sıfırlanma tarihlerini gösterir.
 - **Otomatik Yenileme:** Belirlenen aralıklarla ve pencere odaklandığında kota bilgisini günceller.
 
-## Kurulum (.vsix)
+## Kurulum
 
-1. Antigravity IDE'de Extensions panelini açın (`Cmd + Shift + X`).
-2. Sağ üstteki `...` menüsünden **Install from VSIX...** seçeneğini seçin.
-3. `antigravity-fuel-1.0.1.vsix` dosyasını seçin.
+### Antigravity Extensions (Open VSX) Üzerinden
+1. Antigravity IDE'de Extensions panelini açın (`Cmd + Shift + X` / `Ctrl + Shift + X`).
+2. **Antigravity Fuel** araması yapıp **Install** butonuna tıklayın (veya [Open VSX](https://open-vsx.org/extension/okancancosar/antigravity-fuel) üzerinden kurun).
+
+### Manuel Kurulum (`.vsix`)
+1. [GitHub Releases](https://github.com/okancancosar/antigravity-fuel/releases) sayfasından `.vsix` dosyasını indirin (veya kaynaktan `npx @vscode/vsce package` ile üretin).
+2. Antigravity IDE'de Extensions panelini açın (`Cmd + Shift + X` / `Ctrl + Shift + X`).
+3. Sağ üstteki `...` menüsünden **Install from VSIX...** seçeneğini seçin.
+4. İndirdiğiniz `.vsix` dosyasını seçin.
 
 ## Ayarlar
 
