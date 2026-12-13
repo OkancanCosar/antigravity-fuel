@@ -2,7 +2,7 @@
   "name": "antigravity-fuel",
   "displayName": "Antigravity Fuel",
   "description": "Displays remaining Gemini & AI model quota percentages and reset countdowns in the Antigravity IDE status bar.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "MIT",
   "publisher": "okancancosar",
   "icon": "icon.png",
